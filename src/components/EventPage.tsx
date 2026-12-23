@@ -21,9 +21,9 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
   const [enlargedFlyer, setEnlargedFlyer] = useState<{ src: string; alt: string } | null>(null);
 
   const mainFlyer = {
-    src: 'assets/aistudio/S__133627909_0_308cf10a.jpg',
-    alt: `${SCREENING_EVENT.name} 高校生限定 イベント出演者募集 メインビジュアル`,
-    caption: 'イベントメインビジュアル',
+    src: 'assets/aistudio/aoi_film_fest_flyer.jpg',
+    alt: `${SCREENING_EVENT.name} 2027年3月13日(土) 福岡・Galaxy Box イベント公式フライヤー`,
+    caption: 'イベント公式フライヤー（2027年3月13日 福岡・Galaxy Box）',
   };
 
   const recruitmentFlyer = {
@@ -37,7 +37,7 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
       `【上映会】映画『${MOVIE_INFO.title}』上映＆舞台挨拶 (${SCREENING_EVENT.name})`
     );
     const details = encodeURIComponent(
-      `高校生が描く青春映画『${MOVIE_INFO.title}』本編上映＆舞台挨拶トークセッション\n入場チケット：${SCREENING_EVENT.ticketInfo.adult} / ${SCREENING_EVENT.ticketInfo.student}\n応募フォーム：${EVENT_FORM_URL}`
+      `高校生が描く青春映画『${MOVIE_INFO.title}』本編上映＆舞台挨拶トークセッション\n入場チケット：${SCREENING_EVENT.ticketInfo.adult} / ${SCREENING_EVENT.ticketInfo.student}（${SCREENING_EVENT.ticketInfo.note}）\n${SCREENING_EVENT.ticketReservationNote}\n応募フォーム：${EVENT_FORM_URL}`
     );
     const location = encodeURIComponent(
       `${SCREENING_EVENT.venue}（${SCREENING_EVENT.address}）`
@@ -143,14 +143,14 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
               </p>
             </div>
 
-            <div className="max-w-3xl mx-auto">
+            <div className="max-w-lg mx-auto">
               <figure className="bg-white border border-[#2E98D4]/20 shadow-[0_12px_32px_rgba(20,75,120,0.08)] overflow-hidden">
                 <button
                   type="button"
                   onClick={() =>
                     setEnlargedFlyer({ src: mainFlyer.src, alt: mainFlyer.alt })
                   }
-                  className="block w-full bg-[#09182B] cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#2E98D4]"
+                  className="block w-full bg-[#020A12] cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#2E98D4]"
                   aria-label={`${mainFlyer.caption}を拡大表示`}
                 >
                   <img
@@ -231,13 +231,25 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
         {/* Screening Schedule & Venue Summary Card */}
         <Reveal delayMs={120}>
           <div className="mt-16 bg-white border border-[#2E98D4]/20 shadow-[0_14px_40px_rgba(20,75,120,0.08)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-5 relative min-h-[240px] bg-[#0B1726] overflow-hidden">
-              <img
-                src={assetUrl('images/reward_3.jpg')}
-                alt={`『${MOVIE_INFO.title}』作品上映＆舞台挨拶 (${SCREENING_EVENT.name} チケットイメージ)`}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
-              />
+            <div className="lg:col-span-5 relative bg-[#020A12] overflow-hidden flex items-center justify-center">
+              <button
+                type="button"
+                onClick={() =>
+                  setEnlargedFlyer({
+                    src: 'assets/aistudio/aoi_film_fest_poster.jpg',
+                    alt: `${SCREENING_EVENT.name} 公式ポスター`,
+                  })
+                }
+                className="block w-full h-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#2E98D4]"
+                aria-label={`${SCREENING_EVENT.name} 公式ポスターを拡大表示`}
+              >
+                <img
+                  src={assetUrl('assets/aistudio/aoi_film_fest_poster.jpg')}
+                  alt={`${SCREENING_EVENT.name} 公式ポスター`}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto lg:h-full max-h-[540px] lg:max-h-none object-contain object-center block mx-auto transition-transform duration-300 hover:scale-[1.01]"
+                />
+              </button>
             </div>
 
             <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
@@ -246,7 +258,7 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
                   PREMIERE SCREENING
                 </p>
                 <h2 className="font-mincho text-xl sm:text-2xl font-bold text-[#1A2B3C] mt-1 tracking-wider">
-                  開催概要・予定プログラム
+                  開催概要
                 </h2>
 
                 <div className="mt-5 pt-4 border-t border-sky-100 space-y-3.5 text-sm">
@@ -281,23 +293,28 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
                     <span className="text-[11px] font-semibold tracking-[0.18em] text-[#2E98D4]">
                       チケット料金
                     </span>
-                    <p className="font-semibold text-[#1A2B3C]">
-                      {SCREENING_EVENT.ticketInfo.adult}
-                      <span className="mx-2 text-sky-300" aria-hidden="true">/</span>
-                      {SCREENING_EVENT.ticketInfo.student}
-                    </p>
+                    <div className="sm:text-right">
+                      <p className="font-semibold text-[#1A2B3C]">
+                        {SCREENING_EVENT.ticketInfo.adult}
+                        <span className="mx-2 text-sky-300" aria-hidden="true">/</span>
+                        {SCREENING_EVENT.ticketInfo.student}
+                      </p>
+                      <p className="text-xs font-medium text-[#1E5AA8] mt-0.5">
+                        ※{SCREENING_EVENT.ticketInfo.note}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-sky-100">
-                  <p className="text-[11px] font-semibold tracking-[0.18em] text-[#526577] mb-2">
-                    当日予定プログラム
-                  </p>
-                  <ul className="space-y-1 text-xs sm:text-sm text-[#2F4153] leading-relaxed">
-                    {SCREENING_EVENT.program.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                  <div className="bg-[#F4FAFE] border border-[#2E98D4]/25 px-4 py-3 text-center sm:text-left">
+                    <p className="text-[11px] font-semibold tracking-[0.18em] text-[#2E98D4]">
+                      TICKET RESERVATION
+                    </p>
+                    <p className="text-xs sm:text-sm font-semibold text-[#1A2B3C] mt-1">
+                      {SCREENING_EVENT.ticketReservationNote}
+                    </p>
+                  </div>
                 </div>
               </div>
 

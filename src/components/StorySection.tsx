@@ -7,7 +7,7 @@ import { Reveal } from './Reveal';
 export const StorySection: React.FC = () => {
   const galleryStills = [
     { src: 'images/movie_story.jpg', alt: `映画『${MOVIE_INFO.title}』キービジュアル` },
-    { src: 'images/shooting.jpg', alt: '高校生制作チームによる撮影風景' },
+    { src: 'assets/aistudio/LINE_ALBUM_________261223_1_b47be1cf.jpg', alt: '高校生制作チームによる撮影風景' },
     { src: 'images/reward_3.jpg', alt: 'AOI FILM FEST 上映会チケットイメージ' },
   ];
 
@@ -103,7 +103,7 @@ export const StorySection: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="aspect-[16/10] overflow-hidden shadow-lg bg-[#145887]">
                 <img
-                  src={assetUrl('images/shooting.jpg')}
+                  src={assetUrl('assets/aistudio/LINE_ALBUM_________261223_1_b47be1cf.jpg')}
                   alt="映画撮影現場の様子"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"

@@ -14,7 +14,6 @@ import { CastSection } from './components/CastSection';
 import { StaffSection } from './components/StaffSection';
 import { EventPage } from './components/EventPage';
 import { Footer } from './components/Footer';
-import { AuditionModal } from './components/AuditionModal';
 import { SectionHeading } from './components/SectionHeading';
 import { Reveal } from './components/Reveal';
 import { SCREENING_EVENT } from './data/movieData';
@@ -29,7 +28,6 @@ function getPageFromHash(): 'home' | 'event' {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'event'>(getPageFromHash);
-  const [isAuditionModalOpen, setIsAuditionModalOpen] = useState(false);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -97,7 +95,7 @@ export default function App() {
             <TrailerSection />
             <PremiereSection />
             <StorySection />
-            <CastSection onOpenAuditionModal={() => setIsAuditionModalOpen(true)} />
+            <CastSection />
             <StaffSection />
 
             {/* Compact Invitation Band Linking to Standalone Event Page */}
@@ -138,13 +136,16 @@ export default function App() {
 
       {/* Compact Sticky Mobile Action Bar */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 border-t border-sky-100 backdrop-blur-md grid grid-cols-2 h-12">
-        <button
-          type="button"
-          onClick={() => setIsAuditionModalOpen(true)}
+        <a
+          href="#premiere"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToHome('premiere');
+          }}
           className="text-[#2E98D4] font-semibold text-xs tracking-wider flex items-center justify-center border-r border-sky-100"
         >
-          キャスト応募
-        </button>
+          完成披露試写会
+        </a>
         <a
           href="#/event"
           onClick={(e) => {
@@ -156,11 +157,6 @@ export default function App() {
           イベント詳細
         </a>
       </div>
-
-      <AuditionModal
-        isOpen={isAuditionModalOpen}
-        onClose={() => setIsAuditionModalOpen(false)}
-      />
     </div>
   );
 }

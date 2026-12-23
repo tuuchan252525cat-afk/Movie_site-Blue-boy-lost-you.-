@@ -89,7 +89,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateEvent }) => {
           </div>
 
           <p className="hidden sm:block absolute bottom-3 right-5 text-[10px] text-white/65 tracking-wide">
-            © 2026-2027 映画『{MOVIE_INFO.title}』製作委員会
+            © K&amp;M AOI FILM Project
           </p>
         </div>
       </div>

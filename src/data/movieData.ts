@@ -27,8 +27,7 @@ export const MOVIE_INFO = {
 『高校生クリエイターが輝ける環境』を目指して、僕たちの青春は続きます。高校生が持っている力、クリエイティブを信じて上映会まで走り続けます。
 
 高校生が創る、高校生の恋愛のリアルを皆さんに届けるために。
-高校生クリエイターが輝ける場所を作るために。
-皆さんのご支援よろしくお願いします。`,
+高校生クリエイターが輝ける場所を作るために。`,
   directorsSignature: '徳留 拓東・岩本 佑都',
 };
 
@@ -103,19 +102,6 @@ export const CHARACTERS: CharacterInfo[] = [
   }
 ];
 
-export const CAST_RECRUITMENT = {
-  title: '高校生キャスト 緊急募集！',
-  subtitle: '高校生だけで作る青春映画に出演していただける高校生キャストを募集します',
-  message: '俳優を目指したい高校生はもちろん、演技未経験の方も大歓迎です！ぜひ、高校生で集まって最高の青春を創りませんか？少しでも気になる方は、徳留拓東 InstagramのDMへご連絡ください。（企画書や日程の確認などをご案内いたします）',
-  requirements: [
-    '上映会での作品上映にご協力いただける方',
-    '鹿児島県、または宮崎県に在住する高校生',
-    '男子高校生 2名 / 女子高校生 2名'
-  ],
-  notes: '※応募数によってはお断りさせていただく場合がございます。あらかじめご了承ください。',
-  contactInstagram: '@scenelog_creative / 徳留 拓東'
-};
-
 export const SCREENING_EVENT = {
   name: 'AOI FILM FEST',
   subtitle: '高校生が輝く映像上映イベント',
@@ -130,13 +116,10 @@ export const SCREENING_EVENT = {
     'https://maps.google.com/maps?q=福岡県福岡市中央区天神3丁目7-3+Galaxy+Box&t=&z=16&ie=UTF8&iwloc=&output=embed',
   ticketInfo: {
     adult: '大人 1,000円',
-    student: '高校生以下 無料（要整理券・予約）'
+    student: '高校生以下 無料（要整理券・予約）',
+    note: 'ワンドリンク付き',
   },
-  program: [
-    '第1部：映画『君を失う、青い僕。』本編プレミア上映',
-    '第2部：監督・スタッフ・キャストによる舞台挨拶＆メイキング秘話トーク',
-    '第3部：高校生クリエイター交流セッション＆写真撮影会'
-  ],
+  ticketReservationNote: '1/25（月）より座席チケットの予約を開始します。',
   copy: '青春の光が、スクリーンに集う'
 };
 
@@ -154,7 +137,10 @@ export const PREMIERE_SCREENING = {
   dayShort: '(Sun)',
   time: '13:30開場 / 14:00開演',
   venue: 'コミュニティスペース＆アートギャラリー BASE101',
-  address: '宮崎県宮崎市江平西1丁目5−11',
+  address: '〒880-0051 宮崎県宮崎市江平西１丁目５−１１ 江平ビル 101',
+  mapUrl: 'https://maps.app.goo.gl/9iL7JN1N3w6mRSXY6',
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=宮崎県宮崎市江平西1丁目5-11+江平ビル+101+BASE101&t=&z=16&ie=UTF8&iwloc=&output=embed',
   ticket: '無料（事前登録なしでも入場可能）',
   content: '本編上映、舞台挨拶、グッズ販売（キャストの登壇・上映あるかも）',
   ctaCatchcopy: '＼非売品絶景フォトカードプレゼント／',

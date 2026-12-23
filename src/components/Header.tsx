@@ -58,9 +58,9 @@ export const Header: React.FC<HeaderProps> = ({
         <a
           href="#top"
           onClick={(e) => handleSectionClick(e, 'top')}
-          className="font-mincho text-base sm:text-lg font-bold tracking-[0.14em] text-[#1A2B3C] hover:text-[#2E98D4] transition-colors whitespace-nowrap shrink-0"
+          className="font-gothic text-sm sm:text-base font-bold tracking-[0.06em] text-[#1A2B3C] hover:text-[#2E98D4] transition-colors whitespace-nowrap shrink-0"
         >
-          {MOVIE_INFO.title}
+          K&amp;M AOI FILM Project
         </a>
 
         {/* Zone 2: Centered Clean Single-Line Links */}

@@ -156,6 +156,48 @@ export const PremiereSection: React.FC = () => {
                 </p>
               </div>
             </div>
+
+            {/* Venue Map Preview Section */}
+            <div className="lg:col-span-12 border-t border-sky-100 bg-[#F9FCFF] px-6 sm:px-10 py-6 sm:py-8">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-[#2E98D4] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.2em] text-[#2E98D4]">
+                      ACCESS / 会場マップ
+                    </p>
+                    <p className="text-sm font-semibold text-[#1A2B3C] mt-0.5">
+                      {PREMIERE_SCREENING.venue}
+                      <span className="block sm:inline sm:ml-2 text-xs font-normal text-[#526577]">
+                        {PREMIERE_SCREENING.address}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href={PREMIERE_SCREENING.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-white border border-[#2E98D4]/55 hover:border-[#2E98D4] hover:bg-[#EAF5FD] text-[#1E5AA8] text-xs font-semibold tracking-wider transition-colors whitespace-nowrap shrink-0"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-[#2E98D4] shrink-0" />
+                  <span>Googleマップで開く</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+                </a>
+              </div>
+
+              <div className="w-full rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(20,75,120,0.08)] border border-[#2E98D4]/20 bg-white">
+                <iframe
+                  src={PREMIERE_SCREENING.mapEmbedUrl}
+                  title={`${PREMIERE_SCREENING.venue}（${PREMIERE_SCREENING.address}）の地図`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="w-full h-[250px] sm:h-[300px] border-0 block"
+                />
+              </div>
+            </div>
           </div>
         </Reveal>
       </div>

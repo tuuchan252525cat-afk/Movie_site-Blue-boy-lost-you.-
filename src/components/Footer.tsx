@@ -127,7 +127,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         <div className="mt-6 space-y-1 text-[11px] text-white/55">
           <p>
-            © 2026-2027 映画『{MOVIE_INFO.title}』製作委員会 / 徳留拓東・岩本佑都 All Rights Reserved.
+            © K&amp;M AOI FILM Project / 徳留拓東・岩本佑都 All Rights Reserved.
           </p>
           <p className="text-[10px]">
             企画・製作：徳留 拓東（鹿児島県） / 岩本 佑都（宮崎県） · 主催：K&amp;M_AOI FILM Project
