@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   CalendarPlus,
   ExternalLink,
+  MapPin,
   X,
 } from 'lucide-react';
 import { MOVIE_INFO, SCREENING_EVENT } from '../data/movieData';
@@ -38,8 +39,10 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
     const details = encodeURIComponent(
       `高校生が描く青春映画『${MOVIE_INFO.title}』本編上映＆舞台挨拶トークセッション\n入場チケット：${SCREENING_EVENT.ticketInfo.adult} / ${SCREENING_EVENT.ticketInfo.student}\n応募フォーム：${EVENT_FORM_URL}`
     );
-    const location = encodeURIComponent(SCREENING_EVENT.venue);
-    const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270314T020000Z/20270314T070000Z&details=${details}&location=${location}`;
+    const location = encodeURIComponent(
+      `${SCREENING_EVENT.venue}（${SCREENING_EVENT.address}）`
+    );
+    const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270313T020000Z/20270313T070000Z&details=${details}&location=${location}`;
     window.open(googleCalUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -253,9 +256,9 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
                     </span>
                     <div className="flex flex-wrap items-baseline gap-2 tabular-nums">
                       <span className="font-gothic text-2xl font-bold text-[#1A2B3C] tracking-tight">
-                        2027.3.14
+                        2027.3.13
                       </span>
-                      <span className="text-xs text-[#526577]">(Sun)</span>
+                      <span className="text-xs text-[#526577]">(Sat)</span>
                       <span className="text-xs text-[#526577]">
                         OPEN {SCREENING_EVENT.openTime} / START {SCREENING_EVENT.startTime}
                       </span>
@@ -268,8 +271,8 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
                     </span>
                     <div className="sm:text-right">
                       <p className="font-semibold text-[#1A2B3C]">{SCREENING_EVENT.venue}</p>
-                      <p className="text-[11px] text-[#526577]">
-                        ※詳細は決定次第、SNS・本サイトで発表
+                      <p className="text-xs text-[#526577] mt-0.5">
+                        {SCREENING_EVENT.address}
                       </p>
                     </div>
                   </div>
@@ -316,6 +319,48 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
                   <CalendarPlus className="w-4 h-4 shrink-0" />
                   <span>Googleカレンダーに追加</span>
                 </button>
+              </div>
+            </div>
+
+            {/* Venue Map Preview Section */}
+            <div className="lg:col-span-12 border-t border-sky-100 bg-[#F9FCFF] px-6 sm:px-10 py-6 sm:py-8">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-[#2E98D4] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.2em] text-[#2E98D4]">
+                      ACCESS / 会場マップ
+                    </p>
+                    <p className="text-sm font-semibold text-[#1A2B3C] mt-0.5">
+                      {SCREENING_EVENT.venue}
+                      <span className="block sm:inline sm:ml-2 text-xs font-normal text-[#526577]">
+                        {SCREENING_EVENT.address}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href={SCREENING_EVENT.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-white border border-[#2E98D4]/55 hover:border-[#2E98D4] hover:bg-[#EAF5FD] text-[#1E5AA8] text-xs font-semibold tracking-wider transition-colors whitespace-nowrap shrink-0"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-[#2E98D4] shrink-0" />
+                  <span>Googleマップで開く</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+                </a>
+              </div>
+
+              <div className="w-full rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(20,75,120,0.08)] border border-[#2E98D4]/20 bg-white">
+                <iframe
+                  src={SCREENING_EVENT.mapEmbedUrl}
+                  title={`${SCREENING_EVENT.venue}（${SCREENING_EVENT.address}）の地図`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="w-full h-[250px] sm:h-[300px] border-0 block"
+                />
               </div>
             </div>
           </div>

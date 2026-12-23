@@ -27,7 +27,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   const handleShareX = () => {
     const text = encodeURIComponent(
-      `現役高校生が描く、高校生の恋愛のリアル。映画『${MOVIE_INFO.title}』公式サイト。2027年3月14日 福岡上映会「${SCREENING_EVENT.name}」開催決定！\n#君を失う青い僕 #AOIFILMFEST #高校生映画\n`
+      `現役高校生が描く、高校生の恋愛のリアル。映画『${MOVIE_INFO.title}』公式サイト。2027年3月13日 福岡上映会「${SCREENING_EVENT.name}」開催決定！\n#君を失う青い僕 #AOIFILMFEST #高校生映画\n`
     );
     window.open(
       `https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(window.location.href)}`,
@@ -62,9 +62,9 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-x-5 gap-y-1">
           <div className="flex items-baseline gap-2 tabular-nums">
             <span className="font-gothic text-3xl font-bold tracking-tight text-white">
-              2027.3.14
+              2027.3.13
             </span>
-            <span className="text-xs text-white/80">(Sun)</span>
+            <span className="text-xs text-white/80">(Sat)</span>
           </div>
           <span className="text-xs sm:text-sm text-sky-200 tracking-[0.12em]">
             {SCREENING_EVENT.name}（{SCREENING_EVENT.venue}）

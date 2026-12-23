@@ -68,10 +68,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateEvent }) => {
                   上映会
                 </span>
                 <span className="font-gothic text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight tabular-nums">
-                  2027.3.14
+                  2027.3.13
                 </span>
                 <span className="text-xs sm:text-sm font-medium text-white/90">
-                  (Sun)
+                  (Sat)
                 </span>
               </div>
               <div className="text-xs sm:text-sm tracking-[0.12em] text-white/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">

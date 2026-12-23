@@ -119,11 +119,15 @@ export const CAST_RECRUITMENT = {
 export const SCREENING_EVENT = {
   name: 'AOI FILM FEST',
   subtitle: '高校生が輝く映像上映イベント',
-  date: '2027年3月14日 (Sun)',
-  dateIso: '2027-03-14',
+  date: '2027年3月13日 (Sat)',
+  dateIso: '2027-03-13',
   openTime: '11:00',
   startTime: '13:00',
-  venue: '福岡県内 会場（決定次第発表）',
+  venue: 'Galaxy Box',
+  address: '〒810-0001 福岡県福岡市中央区天神３丁目７−３',
+  mapUrl: 'https://maps.app.goo.gl/yCNt4LW27w4kxdSu6',
+  mapEmbedUrl:
+    'https://maps.google.com/maps?q=福岡県福岡市中央区天神3丁目7-3+Galaxy+Box&t=&z=16&ie=UTF8&iwloc=&output=embed',
   ticketInfo: {
     adult: '大人 1,000円',
     student: '高校生以下 無料（要整理券・予約）'
