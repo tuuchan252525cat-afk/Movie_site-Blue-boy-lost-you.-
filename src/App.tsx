@@ -3,81 +3,163 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { ChevronRight } from 'lucide-react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { TrailerSection } from './components/TrailerSection';
+import { PremiereSection } from './components/PremiereSection';
 import { StorySection } from './components/StorySection';
 import { CastSection } from './components/CastSection';
 import { StaffSection } from './components/StaffSection';
-import { ScreeningSection } from './components/ScreeningSection';
-import { CrowdfundingSection } from './components/CrowdfundingSection';
+import { EventPage } from './components/EventPage';
 import { Footer } from './components/Footer';
 import { AuditionModal } from './components/AuditionModal';
-import { SupportModal } from './components/SupportModal';
-import { INITIAL_CROWDFUNDING, RETURN_PLANS } from './data/movieData';
-import { CrowdfundingState, ReturnPlan } from './types';
-import { HeartHandshake, UserPlus } from 'lucide-react';
+import { SectionHeading } from './components/SectionHeading';
+import { Reveal } from './components/Reveal';
+import { SCREENING_EVENT } from './data/movieData';
+
+function getPageFromHash(): 'home' | 'event' {
+  const hash = window.location.hash.toLowerCase();
+  if (hash === '#/event' || hash === '#event') {
+    return 'event';
+  }
+  return 'home';
+}
 
 export default function App() {
-  const [cfState, setCfState] = useState<CrowdfundingState>(INITIAL_CROWDFUNDING);
-  const [selectedPlan, setSelectedPlan] = useState<ReturnPlan | null>(null);
-  const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState<'home' | 'event'>(getPageFromHash);
   const [isAuditionModalOpen, setIsAuditionModalOpen] = useState(false);
 
-  const handleSelectPlan = (plan: ReturnPlan) => {
-    setSelectedPlan(plan);
-    setIsSupportModalOpen(true);
-  };
+  useEffect(() => {
+    const handleHashChange = () => {
+      const next = getPageFromHash();
+      setCurrentPage(next);
+      if (next === 'event') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const navigateToEvent = useCallback(() => {
+    if (window.location.hash !== '#/event') {
+      window.location.hash = '#/event';
+    }
+    setCurrentPage('event');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const navigateToHome = useCallback((sectionId?: string) => {
+    const targetHash = sectionId && sectionId !== 'top' ? `#${sectionId}` : '#top';
+    const wasOnEvent = currentPage === 'event';
+
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+    setCurrentPage('home');
+
+    const scrollToTarget = () => {
+      if (!sectionId || sectionId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    if (wasOnEvent) {
+      window.requestAnimationFrame(() => {
+        window.setTimeout(scrollToTarget, 60);
+      });
+    } else {
+      scrollToTarget();
+    }
+  }, [currentPage]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-sky-500 selection:text-white relative">
-      {/* Fixed Header */}
-      <Header onOpenSupportModal={() => handleSelectPlan(RETURN_PLANS[1])} />
+    <div className="min-h-screen bg-white text-[#1A2B3C] flex flex-col selection:bg-[#2E98D4] selection:text-white relative">
+      <Header
+        currentPage={currentPage}
+        onNavigateHome={navigateToHome}
+        onNavigateEvent={navigateToEvent}
+      />
 
-      {/* Main Sections */}
       <main className="flex-1">
-        <Hero cfState={cfState} />
-        <StorySection />
-        <CastSection onOpenAuditionModal={() => setIsAuditionModalOpen(true)} />
-        <StaffSection />
-        <ScreeningSection />
-        <CrowdfundingSection
-          cfState={cfState}
-          onSelectPlan={handleSelectPlan}
-        />
+        {currentPage === 'event' ? (
+          <EventPage onBackHome={() => navigateToHome('top')} />
+        ) : (
+          <>
+            <Hero onNavigateEvent={navigateToEvent} />
+            <TrailerSection />
+            <PremiereSection />
+            <StorySection />
+            <CastSection onOpenAuditionModal={() => setIsAuditionModalOpen(true)} />
+            <StaffSection />
+
+            {/* Compact Invitation Band Linking to Standalone Event Page */}
+            <section className="py-20 sm:py-24 bg-[#F4FAFE] border-t border-sky-100">
+              <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+                <Reveal>
+                  <SectionHeading en="Event" ja="イベント情報" tone="sky" className="mb-6" />
+                  <p className="font-mincho text-xl sm:text-2xl font-bold text-[#1A2B3C] tracking-wider">
+                    {SCREENING_EVENT.name} — {SCREENING_EVENT.subtitle}
+                  </p>
+                  <p className="mt-3 text-xs sm:text-sm text-[#526577] leading-[1.9]">
+                    高校生限定 イベント出演者募集（ショートフィルム／オープニングアクト／イベント主題歌／ボランティアスタッフ・その他）および開催概要は専用ページにてご案内しています。
+                  </p>
+                  <div className="mt-7 flex justify-center">
+                    <a
+                      href="#/event"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateToEvent();
+                      }}
+                      className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#1E5AA8] hover:bg-[#174888] text-white text-xs sm:text-sm font-semibold tracking-[0.12em] transition-colors"
+                    >
+                      <span>イベント詳細ページを開く</span>
+                      <ChevronRight className="w-4 h-4 shrink-0" />
+                    </a>
+                  </div>
+                </Reveal>
+              </div>
+            </section>
+          </>
+        )}
       </main>
 
-      {/* Footer */}
-      <Footer />
+      <Footer
+        onNavigateHome={navigateToHome}
+        onNavigateEvent={navigateToEvent}
+      />
 
-      {/* Sticky Mobile Floating Action Bar */}
-      <div className="md:hidden fixed bottom-3 inset-x-3 z-40 bg-slate-950/95 border border-slate-800 backdrop-blur-lg p-2 rounded-2xl flex items-center gap-2 shadow-2xl shadow-black">
+      {/* Compact Sticky Mobile Action Bar */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 border-t border-sky-100 backdrop-blur-md grid grid-cols-2 h-12">
         <button
+          type="button"
           onClick={() => setIsAuditionModalOpen(true)}
-          className="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 border border-slate-800 text-sky-300 font-medium text-xs flex items-center justify-center gap-1.5"
+          className="text-[#2E98D4] font-semibold text-xs tracking-wider flex items-center justify-center border-r border-sky-100"
         >
-          <UserPlus className="w-3.5 h-3.5" />
-          <span>キャスト応募</span>
+          キャスト応募
         </button>
         <a
-          href="#crowdfunding"
-          className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-red-950/40 text-center"
+          href="#/event"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToEvent();
+          }}
+          className="bg-[#1E5AA8] text-white font-semibold text-xs tracking-wider flex items-center justify-center"
         >
-          <HeartHandshake className="w-3.5 h-3.5" />
-          <span>クラファンで応援</span>
+          イベント詳細
         </a>
       </div>
 
-      {/* Modals */}
       <AuditionModal
         isOpen={isAuditionModalOpen}
         onClose={() => setIsAuditionModalOpen(false)}
-      />
-
-      <SupportModal
-        plan={selectedPlan}
-        isOpen={isSupportModalOpen}
-        onClose={() => setIsSupportModalOpen(false)}
       />
     </div>
   );

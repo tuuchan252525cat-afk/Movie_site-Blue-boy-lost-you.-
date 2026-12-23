@@ -1,15 +1,3 @@
-export interface ReturnPlan {
-  id: string;
-  category: 'location' | 'screening';
-  planCode: 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
-  title: string;
-  price: number;
-  description: string;
-  items: string[];
-  deliveryDate?: string;
-  recommended?: boolean;
-}
-
 export interface CreatorProfile {
   name: string;
   englishName: string;
@@ -31,18 +19,16 @@ export interface CharacterInfo {
   castingStatus: 'recruiting' | 'in_progress' | 'confirmed';
 }
 
+export interface CastMember {
+  name: string;
+  role?: string;
+  isLead?: boolean;
+}
+
 export interface NewsItem {
   id: string;
   date: string;
-  category: 'お知らせ' | 'イベント' | 'クラファン' | 'キャスト';
+  category: 'お知らせ' | 'イベント' | 'キャスト';
   title: string;
   summary: string;
-}
-
-export interface CrowdfundingState {
-  targetAmount: number;
-  currentAmount: number;
-  supportersCount: number;
-  daysRemaining: number;
-  campfireUrl: string;
 }

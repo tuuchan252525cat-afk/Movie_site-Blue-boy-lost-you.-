@@ -1,90 +1,107 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, HeartHandshake, ExternalLink } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { MOVIE_INFO } from '../data/movieData';
 
 interface HeaderProps {
-  onOpenSupportModal?: () => void;
+  currentPage: 'home' | 'event';
+  onNavigateHome: (sectionId?: string) => void;
+  onNavigateEvent: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenSupportModal }) => {
+export const Header: React.FC<HeaderProps> = ({
+  currentPage,
+  onNavigateHome,
+  onNavigateEvent,
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 24);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: '作品概要', href: '#story', en: 'STORY' },
-    { label: 'キャスト・募集', href: '#cast', en: 'CAST' },
-    { label: 'スタッフ', href: '#staff', en: 'STAFF' },
-    { label: '上映会イベント', href: '#screening', en: 'EVENT' },
-    { label: '支援・リターン', href: '#crowdfunding', en: 'CROWDFUND' },
+  const primaryNavLinks = [
+    { en: 'TRAILER', ja: 'ビジュアル', sectionId: 'trailer' },
+    { en: 'INTRODUCTION', ja: 'イントロダクション', sectionId: 'introduction' },
+    { en: 'STORY', ja: 'ストーリー', sectionId: 'story' },
+    { en: 'CAST', ja: 'キャスト', sectionId: 'cast' },
+    { en: 'STAFF', ja: 'スタッフ', sectionId: 'staff' },
   ];
+
+  const handleSectionClick = (e: React.MouseEvent, sectionId: string) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+    onNavigateHome(sectionId);
+  };
+
+  const handleEventClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+    onNavigateEvent();
+  };
 
   return (
     <header
       id="main-header"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'bg-slate-950/90 backdrop-blur-md border-b border-slate-800/60 shadow-lg shadow-black/40 py-2.5'
-          : 'bg-gradient-to-b from-slate-950/80 via-slate-950/40 to-transparent py-4'
+          ? 'bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm'
+          : 'bg-white/95 backdrop-blur-sm border-b border-sky-100/80'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Logo / Movie Title */}
-        <a href="#top" className="group flex flex-col">
-          <span className="text-xs tracking-widest text-sky-400/80 font-medium font-gothic">
-            映画公式サイト
-          </span>
-          <span className="text-lg sm:text-xl font-bold font-mincho tracking-wider text-white group-hover:text-sky-300 transition-colors">
-            {MOVIE_INFO.title}
-          </span>
-          <span className="text-[10px] tracking-widest text-slate-400 uppercase font-sans">
-            {MOVIE_INFO.englishTitle}
-          </span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Wordmark */}
+        <a
+          href="#top"
+          onClick={(e) => handleSectionClick(e, 'top')}
+          className="font-mincho text-base sm:text-lg font-bold tracking-[0.14em] text-[#1A2B3C] hover:text-[#2E98D4] transition-colors whitespace-nowrap shrink-0"
+        >
+          {MOVIE_INFO.title}
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-sm">
-          {navLinks.map((item) => (
+        {/* Zone 2: Centered Clean Single-Line Links */}
+        <nav
+          aria-label="メインナビゲーション"
+          className="hidden lg:flex items-center gap-7"
+        >
+          {primaryNavLinks.map((item) => (
             <a
-              key={item.href}
-              href={item.href}
-              className="px-2.5 py-1.5 rounded text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors flex flex-col items-center group"
+              key={item.sectionId}
+              href={`#${item.sectionId}`}
+              onClick={(e) => handleSectionClick(e, item.sectionId)}
+              className="text-[11px] font-semibold tracking-[0.18em] text-[#2E98D4] hover:text-[#18608E] border-b border-transparent hover:border-[#2E98D4] py-1 transition-colors whitespace-nowrap shrink-0"
             >
-              <span className="text-xs font-medium font-gothic tracking-wider group-hover:text-sky-300 transition-colors">
-                {item.label}
-              </span>
-              <span className="text-[9px] tracking-widest text-slate-500 group-hover:text-slate-400 uppercase">
-                {item.en}
-              </span>
+              {item.en}
             </a>
           ))}
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center space-x-2 sm:space-x-3">
-          {/* CAMPFIRE Support Link Button */}
+        {/* Zone 3: Primary Action / Mobile Toggle */}
+        <div className="flex items-center gap-3 shrink-0">
           <a
-            id="header-campfire-button"
-            href="#crowdfunding"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-md shadow-red-950/40 transition-all transform hover:-translate-y-0.5"
+            id="header-event-button"
+            href="#/event"
+            onClick={handleEventClick}
+            className={`hidden sm:inline-flex items-center justify-center px-4 py-1.5 text-xs font-semibold tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 ${
+              currentPage === 'event'
+                ? 'bg-[#1E5AA8] text-white'
+                : 'bg-[#2E98D4] hover:bg-[#2180BA] text-white'
+            }`}
           >
-            <HeartHandshake className="w-3.5 h-3.5" />
-            <span>CAMPFIREで応援</span>
+            イベント情報
           </a>
 
-          {/* Mobile Menu Toggle Button */}
           <button
             id="mobile-menu-toggle"
+            type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white bg-slate-900/70 border border-slate-800"
-            aria-label="メニューを開く"
+            className="lg:hidden p-2 text-[#2E98D4] hover:text-[#18608E] transition-colors"
+            aria-label={isMobileMenuOpen ? 'メニューを閉じる' : 'メニューを開く'}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -93,42 +110,58 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSupportModal }) => {
 
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[60px] bg-slate-950/98 border-b border-slate-800 backdrop-blur-xl px-6 py-6 shadow-2xl transition-all animate-fadeIn">
-          <div className="flex flex-col space-y-3">
-            {navLinks.map((item) => (
+        <div className="lg:hidden fixed inset-x-0 top-14 bg-white border-b border-sky-100 shadow-lg px-6 py-6 max-h-[calc(100vh-3.5rem)] overflow-y-auto">
+          <nav className="flex flex-col">
+            <a
+              href="#top"
+              onClick={(e) => handleSectionClick(e, 'top')}
+              className="flex items-center justify-between py-3.5 border-b border-sky-50 text-[#1A2B3C] hover:text-[#2E98D4] transition-colors"
+            >
+              <span className="text-xs font-semibold tracking-[0.2em] text-[#2E98D4]">TOP</span>
+              <span className="text-xs text-[#526577]">トップ</span>
+            </a>
+
+            <a
+              href="#premiere"
+              onClick={(e) => handleSectionClick(e, 'premiere')}
+              className="flex items-center justify-between py-3.5 border-b border-sky-50 text-[#1A2B3C] hover:text-[#2E98D4] transition-colors"
+            >
+              <span className="text-xs font-semibold tracking-[0.2em] text-[#2E98D4]">SCREENING</span>
+              <span className="text-xs text-[#526577]">完成披露試写会</span>
+            </a>
+
+            {primaryNavLinks.map((item) => (
               <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between py-2 border-b border-slate-900 text-slate-200 hover:text-sky-300"
+                key={item.sectionId}
+                href={`#${item.sectionId}`}
+                onClick={(e) => handleSectionClick(e, item.sectionId)}
+                className="flex items-center justify-between py-3.5 border-b border-sky-50 text-[#1A2B3C] hover:text-[#2E98D4] transition-colors"
               >
-                <span className="font-gothic font-medium">{item.label}</span>
-                <span className="text-xs text-slate-500 tracking-wider font-sans">{item.en}</span>
+                <span className="text-xs font-semibold tracking-[0.2em] text-[#2E98D4]">
+                  {item.en}
+                </span>
+                <span className="text-xs text-[#526577]">{item.ja}</span>
               </a>
             ))}
-            <div className="pt-4 flex flex-col gap-2">
-              <a
-                href={MOVIE_INFO.campfireUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-red-600 hover:bg-red-500 text-white font-medium text-sm shadow-md"
-              >
-                <HeartHandshake className="w-4 h-4" />
-                <span>CAMPFIRE プロジェクトを見る</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-75" />
-              </a>
-              {onOpenSupportModal && (
-                <button
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onOpenSupportModal();
-                  }}
-                  className="w-full py-2.5 rounded-lg border border-sky-600/40 text-sky-300 hover:bg-sky-950/40 text-sm font-medium"
-                >
-                  リターン詳細・ご支援手続き
-                </button>
-              )}
-            </div>
+
+            <a
+              href="#/event"
+              onClick={handleEventClick}
+              className="flex items-center justify-between py-3.5 border-b border-sky-50 text-[#1A2B3C] hover:text-[#2E98D4] transition-colors"
+            >
+              <span className="text-xs font-semibold tracking-[0.2em] text-[#1E5AA8]">EVENT</span>
+              <span className="text-xs text-[#526577]">イベント詳細ページ</span>
+            </a>
+          </nav>
+
+          <div className="pt-5">
+            <a
+              href="#/event"
+              onClick={handleEventClick}
+              className="w-full flex items-center justify-center py-3 bg-[#1E5AA8] hover:bg-[#174888] text-white font-semibold text-xs tracking-wider transition-colors"
+            >
+              AOI FILM FEST 出演者募集を見る
+            </a>
           </div>
         </div>
       )}

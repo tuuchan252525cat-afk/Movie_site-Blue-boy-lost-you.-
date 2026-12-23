@@ -1,4 +1,4 @@
-import { ReturnPlan, CreatorProfile, CharacterInfo, CrowdfundingState } from '../types';
+import { CreatorProfile, CharacterInfo, CastMember } from '../types';
 
 export const MOVIE_INFO = {
   title: '君を失う、青い僕。',
@@ -30,7 +30,6 @@ export const MOVIE_INFO = {
 高校生クリエイターが輝ける場所を作るために。
 皆さんのご支援よろしくお願いします。`,
   directorsSignature: '徳留 拓東・岩本 佑都',
-  campfireUrl: 'https://camp-fire.jp/projects/979846/preview?token=tjiicjr6&utm_campaign=cp_po_share_c_msg_projects_show'
 };
 
 export const CREATORS: CreatorProfile[] = [
@@ -137,110 +136,25 @@ export const SCREENING_EVENT = {
   copy: '青春の光が、スクリーンに集う'
 };
 
-export const INITIAL_CROWDFUNDING: CrowdfundingState = {
-  targetAmount: 1500000,
-  currentAmount: 0,
-  supportersCount: 0,
-  daysRemaining: 53,
-  campfireUrl: 'https://camp-fire.jp/projects/979846/preview?token=tjiicjr6&utm_campaign=cp_po_share_c_msg_projects_show'
+export const CAST_MEMBERS: CastMember[] = [
+  { name: '大崎 啓士朗', role: 'あおと役', isLead: true },
+  { name: '中道 夢月稀' },
+  { name: '吉満 響音' },
+  { name: '阿万 宗司' },
+];
+
+export const PREMIERE_SCREENING = {
+  title: '短編映画『君を失う、青い僕。』完成披露試写会',
+  dateLabel: '2027年1月24日（日）',
+  dateShort: '2027.1.24',
+  dayShort: '(Sun)',
+  time: '13:30開場 / 14:00開演',
+  venue: 'コミュニティスペース＆アートギャラリー BASE101',
+  address: '宮崎県宮崎市江平西1丁目5−11',
+  ticket: '無料（事前登録なしでも入場可能）',
+  content: '本編上映、舞台挨拶、グッズ販売（キャストの登壇・上映あるかも）',
+  ctaCatchcopy: '＼非売品絶景フォトカードプレゼント／',
+  ctaLabel: '座席確保はこちら',
+  formUrl: 'https://forms.gle/4iuFcLx9VJQbjwPQ7',
+  instagramNote: 'Instagramプロフィール（@kandm.aoifilm）のリンクからも登録可能',
 };
-
-export const FUNDS_USAGE = [
-  { item: '映画撮影、上映会におけるスタッフ・キャストさんの交通費', share: '35%' },
-  { item: '撮影スタジオ等のレンタル費', share: '25%' },
-  { item: '映像上映会 会場費、設営費', share: '20%' },
-  { item: '広報/宣伝費', share: '10%' },
-  { item: 'CAMPFIRE手数料', share: '10%' }
-];
-
-export const RETURN_PLANS: ReturnPlan[] = [
-  {
-    id: 'plan-a',
-    category: 'location',
-    planCode: 'A',
-    title: 'ロケ地写真データ提供 プラン',
-    price: 1000,
-    description: '田舎町の美しいロケ地写真データをお届けします。デジタル機器の壁紙やSNSへの公開などご自由にお使いいただけます。',
-    deliveryDate: '2026年11月',
-    items: [
-      'ロケ地写真の提供（デジタルデータ）',
-      '感謝メッセージ',
-      'エンドクレジットへのお名前掲載（ニックネーム可）'
-    ]
-  },
-  {
-    id: 'plan-b',
-    category: 'location',
-    planCode: 'B',
-    title: '制作裏側動画 閲覧権プラン',
-    price: 3000,
-    description: '高校生制作陣による映画制作の舞台裏・メイキング映像を限定公開。動画共有サイトの非公開URLをお送りいたします。',
-    deliveryDate: '2026年12月',
-    items: [
-      '制作裏側動画 閲覧権（非公開URL）',
-      '感謝メッセージ',
-      'エンドクレジットへのお名前掲載（ニックネーム可）'
-    ],
-    recommended: true
-  },
-  {
-    id: 'plan-c',
-    category: 'screening',
-    planCode: 'C',
-    title: '上映会招待チケット プラン',
-    price: 5000,
-    description: '福岡で開催される『AOI FILM FEST』上映会への招待チケットをお送りいたします。',
-    deliveryDate: '2027年03月',
-    items: [
-      '上映会招待チケット（メールにて送信）',
-      '感謝メッセージ',
-      'エンドクレジットへのお名前掲載（ニックネーム可）'
-    ]
-  },
-  {
-    id: 'plan-d',
-    category: 'screening',
-    planCode: 'D',
-    title: '上映会招待 ＋ 裏側レポート閲覧プラン',
-    price: 10000,
-    description: '上映会招待チケットに加え、撮影現場から毎月制作進捗をまとめた限定裏側レポートをお届けします。',
-    deliveryDate: '2027年03月',
-    items: [
-      '上映会招待チケット（メールにて送信）',
-      '裏側レポート 閲覧権（10月より毎月メール送信）',
-      '感謝メッセージ',
-      'エンドクレジットへのお名前掲載（ニックネーム可）'
-    ]
-  },
-  {
-    id: 'plan-e',
-    category: 'screening',
-    planCode: 'E',
-    title: '上映会招待 ＋ 会場グッズ割引券1,000円分プラン',
-    price: 50000,
-    description: '上映会へのご招待と、当日会場内の物販ブースで使えるグッズ割引券1,000円分をお届けします。',
-    deliveryDate: '2027年03月',
-    items: [
-      '上映会招待チケット（メールにて送信）',
-      'ご来場時 グッズ割引券1,000円分（メール送信・会場利用可）',
-      '感謝メッセージ',
-      'エンドクレジットへのお名前掲載（ニックネーム可）'
-    ]
-  },
-  {
-    id: 'plan-f',
-    category: 'screening',
-    planCode: 'F',
-    title: '上映会招待 ＋ 本作主題歌の限定映像閲覧権プラン',
-    price: 100000,
-    description: '上映会招待チケットと、本作主題歌の特別限定映像を閲覧いただける最上位支援プランです。',
-    deliveryDate: '2027年03月',
-    items: [
-      '上映会招待チケット（メールにて送信）',
-      '本作 主題歌の限定映像 閲覧権（非公開URL）',
-      '感謝メッセージ',
-      'エンドクレジットへのお名前掲載（ニックネーム可）'
-    ],
-    recommended: true
-  }
-];

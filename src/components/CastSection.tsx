@@ -1,135 +1,207 @@
-import React from 'react';
-import { Users, UserCheck, MapPin, Send, AlertCircle, Sparkles, CheckCircle2 } from 'lucide-react';
-import { CHARACTERS, CAST_RECRUITMENT } from '../data/movieData';
+import React, { useState } from 'react';
+import { Plus, Minus, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { CAST_MEMBERS, CHARACTERS, CAST_RECRUITMENT } from '../data/movieData';
+import { assetUrl } from '../utils/assetUrl';
+import { SectionHeading } from './SectionHeading';
+import { Reveal } from './Reveal';
 
 interface CastSectionProps {
   onOpenAuditionModal: () => void;
 }
 
 export const CastSection: React.FC<CastSectionProps> = ({ onOpenAuditionModal }) => {
-  return (
-    <section id="cast" className="py-24 bg-slate-950 relative overflow-hidden border-t border-slate-900">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-sky-400 text-xs font-medium uppercase tracking-widest mb-3">
-            <Users className="w-3.5 h-3.5" />
-            <span>CHARACTERS & CASTING</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-bold font-mincho text-white tracking-wider">
-            登場人物 ＆ キャスト緊急募集
-          </h2>
-          <p className="text-sm text-slate-400 mt-2 font-gothic max-w-xl mx-auto">
-            リアルな心情を生きる4人の高校生キャラクターと、現在進行中の出演者オーディション情報。
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const toggleComment = (index: number) => {
+    setOpenIndex((prev) => (prev === index ? null : index));
+  };
+
+  const leadCast = CAST_MEMBERS[0];
+  const supportingCast = CAST_MEMBERS.slice(1);
+
+  const renderCastPlate = (member: (typeof CAST_MEMBERS)[number], isLead = false) => (
+    <div
+      key={member.name}
+      className={`w-full mx-auto flex flex-col bg-white border border-[#2E98D4]/20 shadow-[0_10px_28px_rgba(30,100,150,0.08)] ${
+        isLead ? 'max-w-[340px]' : 'max-w-[290px]'
+      }`}
+    >
+      <div
+        className={`relative aspect-[4/3] w-full bg-gradient-to-br from-[#D7EEF9] via-[#EAF6FD] to-[#C2E3F6] flex flex-col items-center justify-center p-6 text-center overflow-hidden`}
+      >
+        <span className="font-script text-3xl text-[#2E98D4]/45 leading-none mb-2">
+          {member.role || 'Cast'}
+        </span>
+        <p
+          className={`font-mincho font-bold text-[#1A2B3C] tracking-[0.12em] leading-snug ${
+            isLead ? 'text-2xl sm:text-[26px]' : 'text-xl sm:text-2xl'
+          }`}
+        >
+          {member.name}
+        </p>
+      </div>
+
+      <div className="py-3.5 px-4 text-center bg-white border-t border-sky-100">
+        {member.role && (
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-[#2E98D4] mb-0.5">
+            {member.role}
           </p>
-        </div>
+        )}
+        <h3 className="font-mincho text-base sm:text-lg font-bold text-[#1A2B3C] tracking-[0.08em]">
+          {member.name}
+        </h3>
+      </div>
+    </div>
+  );
 
-        {/* 4 Characters Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {CHARACTERS.map((char, index) => (
-            <div
-              key={char.role}
-              className="bg-slate-900/70 border border-slate-800/90 rounded-2xl p-5 hover:border-sky-500/50 transition-all flex flex-col justify-between group"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-mono font-bold text-sky-400 bg-sky-950/60 border border-sky-900/60 px-2 py-0.5 rounded">
-                    ROLE 0{index + 1}
-                  </span>
-                  <span className="text-[11px] font-medium text-amber-300 flex items-center gap-1 bg-amber-950/40 px-2 py-0.5 rounded-full border border-amber-800/40">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                    キャスト募集中
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold font-mincho text-white group-hover:text-sky-300 transition-colors">
-                  {char.role}
-                </h3>
-                <p className="text-xs font-medium text-sky-300/80 mb-3">
-                  {char.nameTitle}
-                </p>
-                <p className="text-xs text-slate-300 leading-relaxed font-gothic">
-                  {char.description}
-                </p>
-              </div>
+  return (
+    <section
+      id="cast"
+      className="bg-gradient-to-b from-[#EAF6FD] via-[#F4FAFE] to-[#E1F1FB] relative overflow-hidden"
+    >
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-24 sm:py-32">
+        <Reveal>
+          <SectionHeading en="Cast" ja="キャスト・出演" tone="sky" className="mb-14" />
+        </Reveal>
 
-              <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
-                <span>出演枠</span>
-                <span className="text-slate-200 font-medium">高校生キャスト</span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* High School Cast Emergency Recruitment Banner Box */}
-        <div className="relative rounded-3xl overflow-hidden border-2 border-sky-500/40 bg-gradient-to-br from-slate-900 via-sky-950/30 to-slate-900 shadow-2xl p-6 sm:p-10">
-          {/* Background shooting photo blend */}
-          <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 opacity-25 md:opacity-35 pointer-events-none">
-            <img
-              src="/images/shooting.jpg"
-              alt="映画撮影風景"
-              className="w-full h-full object-cover object-right"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/70 to-transparent" />
+        {/* PDF-style Hierarchy: Lead Cast Member Centered on Top Row */}
+        <Reveal delayMs={60}>
+          <div className="mb-10 flex justify-center">
+            {renderCastPlate(leadCast, true)}
           </div>
+        </Reveal>
 
-          <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-bold uppercase tracking-wider mb-4 animate-bounce">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>緊急募集！高校生だけで作る青春映画</span>
-            </div>
+        {/* Supporting Cast Members 3-Column Grid */}
+        <Reveal delayMs={110}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 mb-20">
+            {supportingCast.map((member) => renderCastPlate(member))}
+          </div>
+        </Reveal>
 
-            <h3 className="text-2xl sm:text-4xl font-bold font-mincho text-white leading-tight">
-              高校生キャスト 出演者募集
+        {/* Story Character Overview (clean expandable cards preserving original role notes) */}
+        <Reveal delayMs={130}>
+          <div className="mb-20">
+            <h3 className="font-mincho text-xl sm:text-2xl font-bold text-[#1A2B3C] text-center tracking-[0.1em] mb-8">
+              登場人物
             </h3>
-
-            <p className="text-sm sm:text-base text-slate-200 mt-4 leading-relaxed font-gothic">
-              {CAST_RECRUITMENT.subtitle}。
-              俳優を目指したい高校生はもちろん、<span className="text-sky-300 font-semibold underline underline-offset-4">未経験の方も大歓迎</span>です！
-              ぜひ、高校生で集まって最高の青春を創りませんか？
-            </p>
-
-            {/* Requirements Box */}
-            <div className="mt-6 bg-slate-950/80 border border-slate-800 rounded-xl p-4 sm:p-5 backdrop-blur-md">
-              <h4 className="text-xs font-bold text-sky-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                <UserCheck className="w-4 h-4" />
-                <span>〈キャストの募集条件〉</span>
-              </h4>
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
-                {CAST_RECRUITMENT.requirements.map((req) => (
-                  <li key={req} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{req}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-3 pt-3 border-t border-slate-800/80 flex items-center gap-1.5 text-[11px] text-amber-300">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                <span>{CAST_RECRUITMENT.notes}</span>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
-              <button
-                id="cast-open-audition-modal-button"
-                onClick={onOpenAuditionModal}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all transform hover:-translate-y-0.5"
-              >
-                <Send className="w-4 h-4" />
-                <span>オーディションに応募・問い合わせ</span>
-              </button>
-
-              <a
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-2 border border-slate-700 transition-colors"
-              >
-                <span>徳留拓東 Instagram DMへ連絡</span>
-              </a>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {CHARACTERS.map((char, index) => {
+                const isOpen = openIndex === index;
+                return (
+                  <div key={char.role} className="flex flex-col bg-white border border-[#2E98D4]/20">
+                    <div className="p-5 text-center flex-1">
+                      <p className="text-[11px] font-semibold tracking-[0.12em] text-[#2E98D4]">
+                        {char.nameTitle}
+                      </p>
+                      <h4 className="font-mincho text-base font-bold text-[#1A2B3C] mt-1">
+                        {char.role}
+                      </h4>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => toggleComment(index)}
+                      aria-expanded={isOpen}
+                      className="w-full py-2 px-4 bg-[#2E98D4] hover:bg-[#2180BA] text-white text-xs font-semibold tracking-[0.18em] flex items-center justify-between transition-colors"
+                    >
+                      <span className="mx-auto pl-4">{isOpen ? 'CLOSE' : 'DETAIL'}</span>
+                      {isOpen ? (
+                        <Minus className="w-3.5 h-3.5 shrink-0" />
+                      ) : (
+                        <Plus className="w-3.5 h-3.5 shrink-0" />
+                      )}
+                    </button>
+                    {isOpen && (
+                      <div className="px-4 py-4 text-xs text-[#2F4153] leading-[1.85] border-t border-sky-100">
+                        {char.description}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
-        </div>
+        </Reveal>
+
+        {/* High School Cast Emergency Recruitment Panel (Clean White Plate on Sky Wash) */}
+        <Reveal delayMs={140}>
+          <div className="bg-white border border-[#2E98D4]/25 shadow-[0_14px_40px_rgba(30,100,150,0.08)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-5 relative min-h-[240px] bg-[#1D6FA5] overflow-hidden">
+              <img
+                src={assetUrl('images/shooting.jpg')}
+                alt="映画撮影風景"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-right lg:absolute lg:inset-0"
+              />
+            </div>
+
+            <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-[#2E98D4] mb-2">
+                {CAST_RECRUITMENT.title}
+              </p>
+              <h3 className="font-mincho text-2xl sm:text-3xl font-bold text-[#1A2B3C] leading-snug">
+                高校生キャスト 出演者募集
+              </h3>
+              <p className="text-sm text-[#2F4153] leading-[1.9] mt-4 font-gothic">
+                {CAST_RECRUITMENT.subtitle}。
+                <br />
+                {CAST_RECRUITMENT.message}
+              </p>
+
+              <div className="mt-6 pt-5 border-t border-sky-100">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#1A2B3C] mb-3">
+                  〈キャストの募集条件〉
+                </p>
+                <ul className="space-y-2 text-xs sm:text-sm text-[#2F4153]">
+                  {CAST_RECRUITMENT.requirements.map((req) => (
+                    <li key={req} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#2E98D4] shrink-0 mt-0.5" />
+                      <span>{req}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 flex items-start gap-1.5 text-[11px] text-[#526577]">
+                  <AlertCircle className="w-3.5 h-3.5 text-[#2E98D4] shrink-0 mt-0.5" />
+                  <span>{CAST_RECRUITMENT.notes}</span>
+                </p>
+              </div>
+
+              <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                <button
+                  id="cast-open-audition-modal-button"
+                  type="button"
+                  onClick={onOpenAuditionModal}
+                  className="px-6 py-3 bg-[#2E98D4] hover:bg-[#2180BA] text-white text-xs sm:text-sm font-semibold tracking-wider flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>オーディションに応募・問い合わせ</span>
+                </button>
+
+                <a
+                  href="https://www.instagram.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3 border border-[#2E98D4]/50 hover:border-[#2E98D4] hover:bg-[#F5FBFF] text-[#2E98D4] text-xs sm:text-sm font-semibold tracking-wider flex items-center justify-center transition-colors whitespace-nowrap"
+                >
+                  徳留拓東 Instagram DMへ連絡
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
+      {/* Full-bleed Atmospheric Bridge Photo into Night Section (matching PDF) */}
+      <div className="w-full h-56 sm:h-72 md:h-96 overflow-hidden relative bg-[#081321]">
+        <img
+          src={assetUrl('images/movie_story.jpg')}
+          alt="青空と通学路のシーン"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#081321] to-transparent pointer-events-none"
+        />
       </div>
     </section>
   );

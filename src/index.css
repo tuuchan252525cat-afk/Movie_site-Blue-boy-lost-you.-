@@ -1,19 +1,42 @@
 @import "tailwindcss";
 
+:root {
+  --cinema-sky: #2e98d4;
+  --cinema-sky-dark: #2180ba;
+  --cinema-sky-soft: #eaf6fd;
+  --cinema-sky-mist: #f5fbff;
+  --cinema-ink: #1a2b3c;
+  --cinema-muted: #526577;
+  --cinema-night: #081321;
+  --cinema-night-deep: #050910;
+}
+
 @layer base {
+  html {
+    scroll-padding-top: 64px;
+  }
+
   body {
-    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ ProN W3", "Noto Sans JP", "Yu Gothic", Meiryo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #030712;
-    color: #f3f4f6;
+    font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background-color: #ffffff;
+    color: var(--cinema-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 }
 
-.font-hiragino,
-.font-mincho,
-.font-gothic {
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ ProN W3", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+.font-script {
+  font-family: "Allura", cursive;
+}
+
+.font-mincho {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+.font-gothic,
+.font-hiragino {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 }
 
 .writing-vertical {
@@ -21,17 +44,28 @@
   text-orientation: upright;
 }
 
-/* Custom cinematic grain & scrollbar styling */
+/* Custom calm scrollbar matching the blue-sky cinema palette */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: #f1f7fb;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #9ac9e6;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #2e98d4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

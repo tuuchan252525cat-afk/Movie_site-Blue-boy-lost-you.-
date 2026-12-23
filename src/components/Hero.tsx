@@ -1,136 +1,161 @@
 import React from 'react';
-import { Play, HeartHandshake, Sparkles, Calendar, MapPin, Users } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { MOVIE_INFO, SCREENING_EVENT } from '../data/movieData';
-import { CrowdfundingState } from '../types';
+import { assetUrl } from '../utils/assetUrl';
 
 interface HeroProps {
-  cfState: CrowdfundingState;
+  onNavigateEvent: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ cfState }) => {
-  const percent = Math.min(100, Math.round((cfState.currentAmount / cfState.targetAmount) * 100));
+export const Hero: React.FC<HeroProps> = ({ onNavigateEvent }) => {
+  const handleEventClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    onNavigateEvent();
+  };
 
   return (
-    <section id="top" className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-16">
-      {/* Background Poster Image with cinematic zoom and mood gradients */}
-      <div className="absolute inset-0 z-0">
+    <section id="top" className="bg-white pt-14">
+      {/* Full-bleed Key Visual Frame */}
+      <div className="relative w-full h-[78vh] min-h-[520px] max-h-[860px] overflow-hidden bg-[#1D6FA5]">
         <img
-          src="/images/hero_project.jpg"
-          alt="他県の仲間と創る短編映画 & 高校生 映像上映会プロジェクト"
-          className="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out"
+          src={assetUrl('images/movie_story.jpg')}
+          alt={`映画『${MOVIE_INFO.title}』メインビジュアル`}
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-center"
         />
-        {/* Layered vignette & gradients with optimal text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/50 to-slate-950/80" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-slate-950/30 to-slate-950/80" />
-      </div>
 
-      {/* Main Hero Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 flex flex-col items-center text-center">
-        {/* Badges */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-950/70 border border-sky-500/30 text-sky-300 text-xs sm:text-sm font-medium backdrop-blur-md mb-6 shadow-lg shadow-sky-950/30">
-          <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-          <span>{MOVIE_INFO.badge}</span>
-          <span className="text-slate-500">|</span>
-          <span>鹿児島 × 宮崎 高校生クリエイター共同制作</span>
-        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#06182A]/85 via-[#06182A]/10 to-[#06182A]/10 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-[#06182A]/45 to-transparent pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute inset-y-0 right-0 w-44 bg-gradient-to-l from-[#06182A]/45 to-transparent pointer-events-none"
+        />
 
-        {/* Catchphrase */}
-        <p className="font-mincho text-sm sm:text-base md:text-lg tracking-[0.25em] text-slate-300 mb-4 font-light">
-          {MOVIE_INFO.catchphrase}
-        </p>
-
-        {/* Big Japanese Movie Title */}
-        <div className="my-2 sm:my-4 relative">
-          <h1 className="font-mincho text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-wider text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
-            {MOVIE_INFO.title}
-          </h1>
-          <p className="text-xs sm:text-sm md:text-base font-sans tracking-[0.35em] text-sky-200/80 mt-2 font-light uppercase">
-            {MOVIE_INFO.englishTitle}
+        {/* Vertical Catchphrase - Left Flank */}
+        <div className="hidden md:flex absolute left-6 lg:left-12 top-1/2 -translate-y-1/2 z-10 pointer-events-none">
+          <p className="writing-vertical font-mincho text-white text-lg lg:text-2xl font-medium tracking-[0.28em] leading-[2] drop-shadow-[0_2px_12px_rgba(4,20,40,0.85)]">
+            高校生の恋愛のリアル。
           </p>
         </div>
 
-        {/* Short Concept / Tagline */}
-        <p className="max-w-2xl text-xs sm:text-sm md:text-base text-slate-300 mt-4 leading-relaxed font-gothic px-4">
-          ひとりの高校生のリアルな恋愛体験を基に、好きバレ・告白・すれ違い、そして友達との絆を描く青春映画。
-        </p>
-
-        {/* Event Notice Badge */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-slate-300 bg-slate-900/80 border border-slate-800/80 px-4 py-2 rounded-xl backdrop-blur-sm">
-          <div className="flex items-center gap-1.5 text-amber-300 font-medium">
-            <Calendar className="w-4 h-4" />
-            <span>{SCREENING_EVENT.name}</span>
-          </div>
-          <span className="text-slate-600 hidden sm:inline">•</span>
-          <div className="flex items-center gap-1 text-slate-300">
-            <span>{SCREENING_EVENT.date}</span>
-          </div>
-          <span className="text-slate-600 hidden sm:inline">•</span>
-          <div className="flex items-center gap-1 text-slate-300">
-            <MapPin className="w-3.5 h-3.5 text-rose-400" />
-            <span>福岡会場（作品上映＆舞台挨拶）</span>
-          </div>
+        {/* Vertical Catchphrase - Right Flank */}
+        <div className="hidden md:flex absolute right-6 lg:right-12 top-10 lg:top-14 z-10 pointer-events-none">
+          <p className="writing-vertical font-mincho text-white text-lg lg:text-2xl font-medium tracking-[0.28em] leading-[2] drop-shadow-[0_2px_12px_rgba(4,20,40,0.85)]">
+            現役高校生が描く、
+          </p>
         </div>
 
-        {/* CTA Buttons */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-md">
-          <a
-            id="hero-read-story-button"
-            href="#story"
-            className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-slate-900/90 hover:bg-slate-800 text-sky-300 border border-slate-700/80 font-medium font-gothic text-sm flex items-center justify-center gap-2 shadow-lg transition-all transform hover:-translate-y-0.5"
-          >
-            <span>作品概要・あらすじ</span>
-          </a>
+        <h1 className="sr-only">
+          {MOVIE_INFO.title} — {MOVIE_INFO.catchphrase}
+        </h1>
 
-          <a
-            id="hero-support-button"
-            href="#crowdfunding"
-            className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-medium font-gothic text-sm flex items-center justify-center gap-2 shadow-lg shadow-red-950/40 transition-all transform hover:-translate-y-0.5"
-          >
-            <HeartHandshake className="w-4 h-4" />
-            <span>クラウドファンディングで支援</span>
-          </a>
+        {/* Bottom Title & Screening Date Lockup */}
+        <div className="absolute inset-x-0 bottom-0 z-10 px-4 sm:px-8 pb-6 sm:pb-8 pt-14">
+          <div className="max-w-5xl mx-auto text-center text-white">
+            <p className="md:hidden font-mincho text-xs tracking-[0.22em] text-white/95 mb-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]">
+              {MOVIE_INFO.catchphrase}
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-x-6 gap-y-1.5">
+              <div className="flex items-baseline gap-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+                <span className="text-[11px] sm:text-xs font-medium tracking-[0.18em] text-sky-200">
+                  上映会
+                </span>
+                <span className="font-gothic text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight tabular-nums">
+                  2027.3.14
+                </span>
+                <span className="text-xs sm:text-sm font-medium text-white/90">
+                  (Sun)
+                </span>
+              </div>
+              <div className="text-xs sm:text-sm tracking-[0.12em] text-white/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
+                <span className="font-semibold">{SCREENING_EVENT.name}</span>
+                <span className="mx-2 text-sky-300" aria-hidden="true">·</span>
+                <span>{SCREENING_EVENT.venue}</span>
+              </div>
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-white/80 tracking-[0.1em]">
+              <span>{MOVIE_INFO.badge}</span>
+              <span aria-hidden="true">·</span>
+              <span>鹿児島 × 宮崎 高校生クリエイター共同制作</span>
+            </div>
+          </div>
+
+          <p className="hidden sm:block absolute bottom-3 right-5 text-[10px] text-white/65 tracking-wide">
+            © 2026-2027 映画『{MOVIE_INFO.title}』製作委員会
+          </p>
         </div>
+      </div>
 
-        {/* Compact Crowdfunding Quick Status Bar */}
-        <div className="mt-10 w-full max-w-2xl bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 backdrop-blur-md shadow-2xl">
-          <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-            <span className="flex items-center gap-1.5 font-medium text-slate-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block mr-1" />
-              CAMPFIRE 支援受付中
-            </span>
-            <span className="text-sky-400 font-semibold">{percent}% 達成</span>
+      {/* Promotional Banners Area */}
+      <div className="bg-white py-10 sm:py-12 px-4 sm:px-6 border-b border-sky-50">
+        <div className="max-w-4xl mx-auto space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a
+              id="hero-premiere-banner"
+              href="#premiere"
+              className="group flex items-center justify-between gap-4 px-6 py-4 bg-[#2E98D4] hover:bg-[#2180BA] text-white transition-colors"
+            >
+              <div className="min-w-0">
+                <span className="block text-[10px] tracking-[0.2em] text-sky-100 uppercase">
+                  Screening / 2027.1.24 (Sun) · BASE101
+                </span>
+                <span className="block font-mincho text-base sm:text-lg font-bold tracking-wider truncate">
+                  完成披露試写会（無料・座席確保）
+                </span>
+              </div>
+              <ChevronRight className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+            </a>
+
+            <a
+              id="hero-event-banner"
+              href="#/event"
+              onClick={handleEventClick}
+              className="group flex items-center justify-between gap-4 px-6 py-4 bg-[#1E5AA8] hover:bg-[#174888] text-white transition-colors"
+            >
+              <div className="min-w-0">
+                <span className="block text-[10px] tracking-[0.2em] text-sky-200 uppercase">
+                  Event / 高校生限定 出演者募集
+                </span>
+                <span className="block font-mincho text-base sm:text-lg font-bold tracking-wider truncate">
+                  {SCREENING_EVENT.name} — 詳細ページを見る
+                </span>
+              </div>
+              <ChevronRight className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+            </a>
           </div>
 
-          {/* Progress bar */}
-          <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden mb-3">
-            <div
-              className="bg-gradient-to-r from-sky-500 via-indigo-400 to-rose-500 h-full rounded-full transition-all duration-700"
-              style={{ width: `${percent}%` }}
-            />
-          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+            <a
+              href="#trailer"
+              className="group flex items-center justify-between px-5 py-3 border border-[#2E98D4]/45 hover:border-[#2E98D4] hover:bg-[#F5FBFF] text-[#1A2B3C] transition-colors text-xs sm:text-sm"
+            >
+              <span className="font-semibold tracking-wide text-[#2E98D4]">
+                トレーラー・ビジュアルを見る
+              </span>
+              <span className="text-[11px] text-[#526577] group-hover:text-[#2E98D4] whitespace-nowrap">
+                TRAILER →
+              </span>
+            </a>
 
-          {/* Metrics */}
-          <div className="grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
-            <div className="border-r border-slate-800/80 pr-2">
-              <div className="text-slate-400 text-[11px]">現在のご支援額</div>
-              <div className="text-base sm:text-lg font-bold text-white font-gothic">
-                ¥{cfState.currentAmount.toLocaleString()}
-              </div>
-            </div>
-            <div className="border-r border-slate-800/80 pr-2">
-              <div className="text-slate-400 text-[11px]">支援者数</div>
-              <div className="text-base sm:text-lg font-bold text-white font-gothic flex items-center justify-center gap-1">
-                <Users className="w-3.5 h-3.5 text-slate-400" />
-                {cfState.supportersCount}人
-              </div>
-            </div>
-            <div>
-              <div className="text-slate-400 text-[11px]">残り期間</div>
-              <div className="text-base sm:text-lg font-bold text-amber-300 font-gothic">
-                {cfState.daysRemaining}日
-              </div>
-            </div>
+            <a
+              href="#story"
+              className="group flex items-center justify-between px-5 py-3 border border-slate-200 hover:border-[#2E98D4] hover:bg-[#F5FBFF] text-[#1A2B3C] transition-colors text-xs sm:text-sm"
+            >
+              <span className="font-medium tracking-wide">
+                作品概要・あらすじを読む
+              </span>
+              <span className="text-[11px] text-[#526577] group-hover:text-[#2E98D4] whitespace-nowrap">
+                STORY →
+              </span>
+            </a>
           </div>
         </div>
       </div>
