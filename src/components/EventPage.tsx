@@ -37,12 +37,12 @@ export const EventPage: React.FC<EventPageProps> = ({ onBackHome }) => {
       `【上映会】映画『${MOVIE_INFO.title}』上映＆舞台挨拶 (${SCREENING_EVENT.name})`
     );
     const details = encodeURIComponent(
-      `高校生が描く青春映画『${MOVIE_INFO.title}』本編上映＆舞台挨拶トークセッション\n入場チケット：${SCREENING_EVENT.ticketInfo.adult} / ${SCREENING_EVENT.ticketInfo.student}（${SCREENING_EVENT.ticketInfo.note}）\n${SCREENING_EVENT.ticketReservationNote}\n応募フォーム：${EVENT_FORM_URL}`
+      `高校生が描く青春映画『${MOVIE_INFO.title}』本編上映＆舞台挨拶トークセッション\n時間：OPEN ${SCREENING_EVENT.openTime} / START ${SCREENING_EVENT.startTime}\n入場チケット：${SCREENING_EVENT.ticketInfo.adult} / ${SCREENING_EVENT.ticketInfo.student}（${SCREENING_EVENT.ticketInfo.note}）\n${SCREENING_EVENT.ticketReservationNote}\n応募フォーム：${EVENT_FORM_URL}`
     );
     const location = encodeURIComponent(
       `${SCREENING_EVENT.venue}（${SCREENING_EVENT.address}）`
     );
-    const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270313T020000Z/20270313T070000Z&details=${details}&location=${location}`;
+    const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270313T040000Z/20270313T070000Z&details=${details}&location=${location}`;
     window.open(googleCalUrl, '_blank', 'noopener,noreferrer');
   };
 

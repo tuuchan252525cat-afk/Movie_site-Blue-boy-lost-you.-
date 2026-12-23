@@ -16,17 +16,28 @@ export const Hero: React.FC<HeroProps> = ({ onNavigateEvent }) => {
   return (
     <section id="top" className="bg-white pt-14">
       {/* Full-bleed Key Visual Frame */}
-      <div className="relative w-full h-[78vh] min-h-[520px] max-h-[860px] overflow-hidden bg-[#1D6FA5]">
+      <div className="relative w-full h-[78vh] min-h-[520px] max-h-[860px] overflow-hidden bg-[#020A12]">
+        {/* Ambient blurred backdrop filling wide viewports seamlessly */}
         <img
-          src={assetUrl('images/movie_story.jpg')}
-          alt={`映画『${MOVIE_INFO.title}』メインビジュアル`}
+          src={assetUrl('assets/aistudio/aoi_film_fest_poster.jpg')}
+          alt=""
+          aria-hidden="true"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center blur-2xl scale-110 opacity-45 select-none pointer-events-none"
         />
+        {/* Crisp centered poster positioned above the bottom lockup */}
+        <div className="absolute inset-0 pt-3 pb-24 sm:pt-4 sm:pb-28 px-4 flex items-center justify-center pointer-events-none">
+          <img
+            src={assetUrl('assets/aistudio/aoi_film_fest_poster.jpg')}
+            alt={`映画『${MOVIE_INFO.title}』・AOI FILM FEST メインビジュアル`}
+            referrerPolicy="no-referrer"
+            className="max-w-full max-h-full w-auto h-full object-contain object-center drop-shadow-[0_14px_40px_rgba(0,0,0,0.65)]"
+          />
+        </div>
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#06182A]/85 via-[#06182A]/10 to-[#06182A]/10 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-t from-[#020A12]/90 via-[#020A12]/10 to-[#020A12]/20 pointer-events-none"
         />
         <div
           aria-hidden="true"
